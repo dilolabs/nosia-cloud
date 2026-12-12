@@ -2,6 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { launch } from './support/browser.mjs';
 
+const recordMotion = `
+  window.motion = [];
+  for (const type of ['animationstart', 'animationiteration', 'animationcancel', 'animationend']) {
+    document.addEventListener(type, event => {
+      motion.push({ type, name: event.animationName, seconds: event.elapsedTime });
+    });
+  }
+`;
+
 async function check(p, name) {
   await p.evaluate('document.fonts.ready.then(() => true)');
   const state = await p.evaluate(`({
@@ -21,7 +30,7 @@ async function check(p, name) {
 test('tailles, anciennes préférences et mouvement réduit', async () => {
   const browser = await launch();
   try {
-    const p = await browser.page({ init: "localStorage.setItem('nosia-theme','light')" });
+    const p = await browser.page({ init: `${recordMotion} localStorage.setItem('nosia-theme','light')` });
     await p.media(false, true);
     for (const url of ['/', '/index-en.html', '/404.html']) {
       await p.go(url);
@@ -37,6 +46,7 @@ test('tailles, anciennes préférences et mouvement réduit', async () => {
               `${lang} ${w}×${h} : calendrier hors écran`);
           }
         }
+        assert.deepEqual(await p.evaluate('motion'), []);
       }
     }
     console.log(browser.captures);
@@ -46,16 +56,13 @@ test('tailles, anciennes préférences et mouvement réduit', async () => {
 test('un seul passage de l’étoile à l’arrivée', async () => {
   const browser = await launch();
   try {
-    const p = await browser.page();
+    const p = await browser.page({ init: recordMotion });
     await p.go('/');
-    const motion = await p.evaluate(`document.getAnimations().map(a => {
-      const { iterations, duration } = a.effect.getTiming();
-      return { iterations, duration };
-    })`);
-    assert.equal(motion.length, 1);
-    assert.equal(motion[0].iterations, 1);
-    assert.ok(motion[0].duration > 0 && motion[0].duration < 3000);
-    await p.evaluate('Promise.all(document.getAnimations().map(a => a.finished)).then(() => true)');
+    await p.until('motion.some(event => event.type === "animationend")');
+    const motion = await p.evaluate('motion');
+    assert.deepEqual(motion.map(event => event.type), ['animationstart', 'animationend']);
+    assert.equal(motion[1].name, 'shooting-star');
+    assert.ok(motion[1].seconds > 0 && motion[1].seconds < 3);
     assert.equal(await p.evaluate('document.getAnimations().length'), 0);
   } finally { await browser.close(); }
 });

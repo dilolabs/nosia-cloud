@@ -10,10 +10,16 @@ body {
   color: var(--ink);
   font: 1rem/1.5 "DM Sans", system-ui, sans-serif;
   background-color: var(--night);
+  /* Écrêter les étoiles derrière l’en-tête et le texte sans assombrir les sommets. */
+  --veil: #535576b5;
+  --edge: clamp(8%, 50% - 17rem, 22%);
   background-image:
+    linear-gradient(var(--veil) var(--bar), transparent calc(var(--bar) + 3rem)),
+    linear-gradient(90deg, transparent, var(--veil) var(--edge) calc(100% - var(--edge)), transparent),
     linear-gradient(#000c2466, #10193938 24% 44%, #050e2375 64%, #050e23bb 80%, var(--night)),
     radial-gradient(ellipse at 50% 43%, #13254499, transparent 62%),
     url("../images/night.webp");
+  background-blend-mode: darken, darken, normal, normal, normal;
   background-size: cover;
   background-position: center;
 }
