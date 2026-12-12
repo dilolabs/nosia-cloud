@@ -1,18 +1,17 @@
-<!DOCTYPE html>
-<html lang="{{ page.lang | default: 'fr' }}">
+<!doctype html>
+<html lang="{{ page.lang }}">
+{% assign t = site.data.translations[page.lang] %}
+{% assign copy = site.data.landing[page.lang] %}
+{% capture launch_day %}{{ site.launch_date | date: '%d' }} {{ t.month }}{% endcapture %}
+{% capture full_date %}{{ launch_day }} {{ site.launch_date | date: '%Y' }}{% endcapture %}
 <head>
   {% include head.html %}
 </head>
 <body>
-  {% assign t = site.data.translations[page.lang] %}
-  <a class="skip-link" href="#main-content">{{ t.skip | escape }}</a>
+  <a class="skip-link" href="#main-content">{{ t.skip }}</a>
   {% include header.html %}
-  <main id="main-content" tabindex="-1">
-    {{ content }}
-  </main>
+  <main id="main-content" tabindex="-1">{{ content }}</main>
   {% include footer.html %}
-  <a href="#" class="back-to-top" aria-label="{{ t.back_to_top | default: 'Back to top' | escape }}">{{ t.back_to_top | default: 'Back to top' | escape }}</a>
-  <script defer src="{{ '/assets/js/navigation.js' | relative_url }}"></script>
   <!-- Privacy-friendly analytics by Plausible -->
 <script async src="https://plausible.io/js/pa-aI8zAp6oCsVcG8Iq2ZBUP.js"></script>
 <script>

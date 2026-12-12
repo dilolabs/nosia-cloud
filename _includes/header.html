@@ -1,28 +1,14 @@
-{% assign t = site.data.translations[page.lang] %}
-<header class="header">
-  <div class="container header-row">
-    <a href="{{ t.home_url | relative_url }}" class="logo" aria-label="{{ t.home | escape }}">
-      <img src="{{ '/assets/images/nosia-logo.png' | relative_url }}" alt="{{ t.logo_alt | escape }}" width="393" height="121">
-      <span class="brand-domain" aria-hidden="true">cloud</span>
-    </a>
-    <a href="mailto:contact@nosia.cloud" class="btn btn-primary header-contact">{{ t.cta | escape }}</a>
-    <div class="header-tools">
-      <button type="button" id="navigation-toggle" aria-controls="section-navigation" aria-expanded="false" hidden>{{ t.menu | escape }}</button>
-      <label for="theme-preference" class="theme-control" data-theme-control hidden>
-        <span>{{ t.theme | escape }}</span>
-        <select id="theme-preference">
-          <option value="system">{{ t.theme_system | escape }}</option>
-          <option value="light">{{ t.theme_light | escape }}</option>
-          <option value="dark">{{ t.theme_dark | escape }}</option>
-        </select>
-      </label>
-      <a href="{{ t.language_url | relative_url }}" class="lang-toggle" lang="{{ t.language_code | escape }}" hreflang="{{ t.language_code | escape }}" aria-label="{{ t.language_short | escape }} — {{ t.language_label | escape }}">{{ t.language_short | escape }}</a>
-    </div>
-    <nav class="nav" id="section-navigation" aria-label="{{ t.nav_aria | escape }}">
-      <a href="#usages">{{ t.uses | escape }}</a>
-      <a href="#deployments">{{ t.deployments | escape }}</a>
-      <a href="#accompagnement">{{ t.support | escape }}</a>
-      <a href="#documentation">{{ t.resources | escape }}</a>
-    </nav>
-  </div>
+<header>
+  <a class="brand" href="{{ t.home_url | relative_url }}" aria-label="{{ t.home }}">
+    <img width="393" height="121" src="{{ '/assets/images/nosia-logo.png' | relative_url }}" alt="Nosia">.cloud
+  </a>
+  <nav aria-label="{{ t.language }}">
+    {% if page.lang == 'fr' %}
+      <span aria-current="page" aria-label="Français">FR</span> <span aria-hidden="true">/</span>
+      <a href="{{ '/index-en.html' | relative_url }}" lang="en" hreflang="en" aria-label="EN — English">EN</a>
+    {% else %}
+      <a href="{{ '/' | relative_url }}" lang="fr" hreflang="fr" aria-label="FR — Français">FR</a>
+      <span aria-hidden="true">/</span> <span aria-current="page" aria-label="English">EN</span>
+    {% endif %}
+  </nav>
 </header>
