@@ -20,3 +20,7 @@ exclude:
   - docs/
   - test/
   - design-system/
+  - assets/css/style.css
+  - assets/js/
+  - assets/images/nosia-demo.gif
+  - assets/images/nosia-product.webp
