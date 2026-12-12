@@ -1,87 +1,38 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../fonts/instrument.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../fonts/instrument-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Raleway;
+  src: url("../fonts/raleway-latin-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
-  color-scheme: light;
-  --bg: #f8f7f3;
-  --surface: #ffffff;
-  --soft: #eeede7;
-  --tint: #eaf1e6;
-  --text: #202627;
-  --muted: #545b5c;
-  --logo-green: #1bd626;
-  --primary: #216e3a;
-  --on-primary: #ffffff;
-  --primary-hover: #18592d;
-  --line: #d3d5cf;
-  --control: #777f80;
-  --focus: #216e3a;
-  --contact-bg: #203e2e;
-  --contact-text: #f5f8f2;
-  --contact-muted: #d0decf;
-  --contact-button: #e0efd5;
-  --contact-button-text: #203e2e;
-  --contact-hover: #f3f8ee;
-  --contact-focus: #bdeaa5;
-  --font: "Raleway", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --width: 78rem;
-  --gutter: clamp(1rem, 3.5vw, 3rem);
-  --section-space: clamp(4rem, 7vw, 7rem);
-  --space-1: .25rem;
-  --space-2: .5rem;
-  --space-3: .75rem;
-  --space-4: 1rem;
-  --space-6: 1.5rem;
-  --space-8: 2rem;
-  --space-12: 3rem;
-  --radius-small: .625rem;
-  --radius-control: .875rem;
-  --radius-frame: 1.25rem;
-  --radius-card: 1.5rem;
-  --radius-panel: clamp(1.75rem, 3vw, 2.25rem);
-  --shadow-soft: 0 .25rem 1rem #2026270a;
-  --shadow-raised: 0 .5rem 1.5rem #20262712;
-  --transition: 160ms ease;
-  --header-offset: 0px;
-}
-
-:root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0c1712;
-  --surface: #13231b;
-  --soft: #192a20;
-  --tint: #203b29;
-  --text: #f1f7f3;
-  --muted: #b4c8bc;
-  --primary: #97dfa5;
-  --on-primary: #102b19;
-  --primary-hover: #b5eac0;
-  --line: #3f5546;
-  --control: #83998b;
-  --focus: #97dfa5;
-  --contact-bg: #203b29;
-  --contact-text: #f1f7f3;
-  --contact-muted: #cadccb;
-  --shadow-soft: 0 .25rem 1rem #00000014;
-  --shadow-raised: 0 .5rem 1.5rem #00000024;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    color-scheme: dark;
-    --bg: #0c1712;
-    --surface: #13231b;
-    --soft: #192a20;
-    --tint: #203b29;
-    --text: #f1f7f3;
-    --muted: #b4c8bc;
-    --primary: #97dfa5;
-    --on-primary: #102b19;
-    --primary-hover: #b5eac0;
-    --line: #3f5546;
-    --control: #83998b;
-    --focus: #97dfa5;
-    --contact-bg: #203b29;
-    --contact-text: #f1f7f3;
-    --contact-muted: #cadccb;
-    --shadow-soft: 0 .25rem 1rem #00000014;
-    --shadow-raised: 0 .5rem 1.5rem #00000024;
-  }
+  --night: #050e1d;
+  --ink: #fff;
+  --soft: #e4ecf7;
+  --star: #d4fac1;
+  --button: #f4ffef;
+  --rule: #e4f0ff52;
+  --display: "Instrument Serif", Georgia, serif;
+  --bar: clamp(4.875rem, 10svh, 7.375rem);
 }

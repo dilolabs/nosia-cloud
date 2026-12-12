@@ -110,10 +110,6 @@ class Page {
     ] });
     await this.settle();
   }
-  async choose(value) {
-    await this.evaluate(`(() => { const s = document.querySelector('#theme-preference'); s.value = ${JSON.stringify(value)}; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
-    await this.settle();
-  }
   async click(selector) {
     const point = await this.evaluate(`(() => { const e = document.querySelector(${JSON.stringify(selector)}); e.scrollIntoView({block:'center',behavior:'instant'}); const r = e.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; })()`);
     for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) {
@@ -130,7 +126,7 @@ class Page {
     await this.settle();
   }
   async shot(name) {
-    const scroll = await this.evaluate('({x:scrollX,y:scrollY})');
+    const viewport = await this.evaluate('({x:scrollX,y:scrollY,width:innerWidth})');
     try {
       await this.evaluate('window.scrollTo({top:0,left:0,behavior:"instant"})');
       await this.settle();
@@ -139,13 +135,13 @@ class Page {
       const zoom = cssVisualViewport.zoom ?? 1;
       const { data } = await this.cdp.send('Page.captureScreenshot', {
         format: 'png', captureBeyondViewport: true,
-        clip: { x: 0, y: 0, width: Math.ceil(cssContentSize.width * zoom), height: Math.ceil(cssContentSize.height * zoom), scale: 1 },
+        clip: { x: 0, y: 0, width: Math.ceil(viewport.width * zoom), height: Math.ceil(cssContentSize.height * zoom), scale: 1 },
       });
       const filename = resolve(this.captures, `${name}.png`);
       await writeFile(filename, Buffer.from(data, 'base64'));
       return filename;
     } finally {
-      await this.evaluate(`window.scrollTo({top:${scroll.y},left:${scroll.x},behavior:"instant"})`);
+      await this.evaluate(`window.scrollTo({top:${viewport.y},left:${viewport.x},behavior:"instant"})`);
       await this.settle();
     }
   }
@@ -156,7 +152,8 @@ export async function launch() {
   await readFile(resolve(site, 'index.html'));
   const captures = await mkdtemp('/tmp/opencode/nosia-ui-captures-');
   const profile = await mkdtemp('/tmp/opencode/nosia-ui-profile-');
-  const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+  const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png',
+    '.webp': 'image/webp', '.woff2': 'font/woff2', '.ics': 'text/calendar; charset=utf-8' };
   const server = createServer(async (request, response) => {
     try {
       const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
