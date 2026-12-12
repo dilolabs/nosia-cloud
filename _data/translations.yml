@@ -1,4 +1,8 @@
 fr:
+  event: "Ouverture de Nosia Cloud"
+  invite: "Inscrivez-vous sur"
+  swiss: "Suisse"
+  month: "décembre"
   home: "Nosia.cloud Accueil"
   home_url: "/"
   logo_alt: "Logo Nosia.cloud"
@@ -26,6 +30,10 @@ fr:
   footer_navigation: "Pour votre projet"
   footer_resources: "Le socle ouvert"
 en:
+  event: "Nosia Cloud launch"
+  invite: "Sign up at"
+  swiss: "Switzerland"
+  month: "December"
   home: "Nosia.cloud Home"
   home_url: "/index-en.html"
   logo_alt: "Nosia.cloud Logo"

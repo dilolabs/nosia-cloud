@@ -1,0 +1,20 @@
+{%- assign t = site.data.translations[page.lang] -%}
+{%- assign lf = '%0A' | url_decode -%}
+{%- assign crlf = '%0D%0A' | url_decode -%}
+{%- capture calendar -%}
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Dilolabs//Nosia Cloud//{{ page.lang | upcase }}
+BEGIN:VEVENT
+UID:nosia-cloud-launch@nosia.cloud
+DTSTAMP:{{ site.time | date: '%Y%m%dT%H%M%SZ' }}
+DTSTART;VALUE=DATE:{{ site.launch_date | date: '%Y%m%d' }}
+DTEND;VALUE=DATE:{{ site.launch_date | date: '%s' | plus: 86400 | date: '%Y%m%d' }}
+SUMMARY:{{ t.event }}
+DESCRIPTION:{{ t.invite }} https://nosia.cloud/\n
+ France : Scaleway / {{ t.swiss }} : Infomaniak
+URL:https://nosia.cloud/
+END:VEVENT
+END:VCALENDAR
+{% endcapture -%}
+{{- calendar | replace: lf, crlf -}}
