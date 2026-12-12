@@ -4,11 +4,11 @@
   </a>
   <nav aria-label="{{ t.language }}">
     {% if page.lang == 'fr' %}
-      <span aria-current="page" aria-label="Français">FR</span> <span aria-hidden="true">/</span>
+      <span aria-current="page" lang="fr">FR</span> <span aria-hidden="true">/</span>
       <a href="{{ '/index-en.html' | relative_url }}" lang="en" hreflang="en" aria-label="EN — English">EN</a>
     {% else %}
       <a href="{{ '/' | relative_url }}" lang="fr" hreflang="fr" aria-label="FR — Français">FR</a>
-      <span aria-hidden="true">/</span> <span aria-current="page" aria-label="English">EN</span>
+      <span aria-hidden="true">/</span> <span aria-current="page" lang="en">EN</span>
     {% endif %}
   </nav>
 </header>
